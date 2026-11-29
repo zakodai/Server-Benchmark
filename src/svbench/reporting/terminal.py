@@ -224,8 +224,8 @@ def render_terminal(
                 f"{_fmt(result.get('duration_s'), 1):>7} s  {len(result.get('metrics') or [])} metrics"
             )
             reasons = (result.get("errors") or []) + (result.get("warnings") or [])
-            if status in {"skipped", "failed", "invalid"} and reasons:
-                lines.append(paint.dim(f"      {str(reasons[0])[:150]}"))
+            if status in {"skipped", "failed", "invalid", "partial"} and reasons:
+                lines.append(paint.dim(f"      {str(reasons[0])[:180]}"))
 
     metric_scores = [
         m for m in (score.get("metric_scores") or []) if m.get("source") != "efficiency-rubric"

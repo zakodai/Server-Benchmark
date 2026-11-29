@@ -20,14 +20,27 @@ _MODEL_PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"EPYC.*7[0-9]{2}3\b", re.I), "AMD Zen 3 (Milan)"),
     (re.compile(r"EPYC.*7[0-9]{2}2\b", re.I), "AMD Zen 2 (Rome)"),
     (re.compile(r"EPYC.*7[0-9]{2}1\b", re.I), "AMD Zen (Naples)"),
-    # Intel Xeon Scalable
-    (re.compile(r"Xeon.*Platinum.*8[0-3][0-9]{2}", re.I), "Intel Ice Lake-SP"),
-    (re.compile(r"Xeon.*Gold.*6[0-3][0-9]{2}", re.I), "Intel Ice Lake-SP"),
-    (re.compile(r"Xeon.*Platinum.*84[0-9]{2}", re.I), "Intel Sapphire Rapids"),
+    # Intel Xeon Scalable generations. Each pattern is anchored to a concrete
+    # model tier: broad substrings like "6" previously misclassified models.
+    (re.compile(r"Xeon.*Silver.*42[0-9]{2}", re.I), "Intel Cascade Lake-SP"),
+    (re.compile(r"Xeon.*Gold.*52[0-9]{2}", re.I), "Intel Cascade Lake-SP"),
+    (re.compile(r"Xeon.*Gold.*62[0-9]{2}", re.I), "Intel Cascade Lake-SP"),
+    (re.compile(r"Xeon.*Platinum.*82[0-9]{2}", re.I), "Intel Cascade Lake-SP"),
+    (re.compile(r"Xeon.*Silver.*43[0-9]{2}", re.I), "Intel Ice Lake-SP"),
+    (re.compile(r"Xeon.*Gold.*53[0-9]{2}", re.I), "Intel Ice Lake-SP"),
+    (re.compile(r"Xeon.*Gold.*63[0-9]{2}", re.I), "Intel Ice Lake-SP"),
+    (re.compile(r"Xeon.*Platinum.*83[0-9]{2}", re.I), "Intel Ice Lake-SP"),
+    (re.compile(r"Xeon.*Silver.*44[0-9]{2}", re.I), "Intel Sapphire Rapids"),
+    (re.compile(r"Xeon.*Gold.*54[0-9]{2}", re.I), "Intel Sapphire Rapids"),
     (re.compile(r"Xeon.*Gold.*64[0-9]{2}", re.I), "Intel Sapphire Rapids"),
+    (re.compile(r"Xeon.*Platinum.*84[0-9]{2}", re.I), "Intel Sapphire Rapids"),
+    (re.compile(r"Xeon.*Gold.*65[0-9]{2}", re.I), "Intel Emerald Rapids"),
     (re.compile(r"Xeon.*Platinum.*85[0-9]{2}", re.I), "Intel Emerald Rapids"),
     (re.compile(r"Xeon.*Platinum.*86[0-9]{2}", re.I), "Intel Emerald Rapids"),
-    (re.compile(r"Xeon.*(?:6|6900).*", re.I), "Intel Xeon 6 (unknown generation)"),
+    (
+        re.compile(r"Xeon(?:\(R\)|\(TM\))?\s+6\d{3}[A-Z]?\b", re.I),
+        "Intel Xeon 6 (unknown generation)",
+    ),
     (re.compile(r"Xeon.*Scalable.*", re.I), "Intel Xeon Scalable (unknown generation)"),
     # Arm server cores
     (re.compile(r"Ampere.*Altra\s*Max", re.I), "Ampere Altra Max (Neoverse N1)"),
@@ -92,6 +105,8 @@ _TDP_BY_PATTERN: list[tuple[re.Pattern[str], float]] = [
     (re.compile(r"Ampere.*Altra\s*Max.*128", re.I), 250),
     (re.compile(r"Ampere.*Altra\s*Max", re.I), 250),
     (re.compile(r"Ampere.*Altra", re.I), 180),
+    (re.compile(r"Xeon.*Silver.*4216", re.I), 100),
+    (re.compile(r"Xeon.*Silver.*42[0-9]{2}", re.I), 100),
 ]
 
 

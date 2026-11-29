@@ -343,7 +343,7 @@ def execute_run(
 
     all_results = [*completed_results, *new_results]
     for benchmark_result in all_results:
-        if benchmark_result.status in {"skipped", "failed", "invalid"}:
+        if benchmark_result.status in {"skipped", "failed", "invalid", "partial"}:
             reason = "; ".join(benchmark_result.errors or benchmark_result.warnings[:1])
             warnings.append(
                 f"{benchmark_result.benchmark_id} was {benchmark_result.status}"

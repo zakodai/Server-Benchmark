@@ -390,19 +390,23 @@ class CPUScalingBenchmark(Benchmark):
         try:
             for count in sorted({1, max(1, workers // 4), max(2, workers // 2), workers}):
                 samples.append((count, batch(count)))
-            throughput = [value for _count, value in samples]
+            max_count, max_throughput = samples[-1]
             result.metrics.append(
                 make_metric(
                     key="cpu.scaling.sha256_mb_s",
-                    name="Maximum-core SHA-256 throughput",
+                    name="All-worker SHA-256 throughput",
                     category="cpu",
                     unit="MiB/s",
                     direction="higher",
-                    samples=throughput,
-                    description=f"aggregate throughput at {workers} workers",
+                    samples=[max_throughput],
+                    description=f"aggregate throughput at {max_count} workers",
                     scored=False,
                     weight=0.0,
-                    metadata={"thread_counts": [c for c, _ in samples], "duration_s": duration},
+                    metadata={
+                        "thread_counts": [c for c, _ in samples],
+                        "throughput_by_worker_count": [v for _, v in samples],
+                        "duration_s": duration,
+                    },
                 )
             )
             if len(samples) >= 2 and samples[0][1] > 0:

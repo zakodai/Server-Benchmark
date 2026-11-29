@@ -240,8 +240,8 @@ coverage uncertainty. Full formulas, worked examples and the efficiency rubric a
 ## Baseline database
 
 - Versioned YAML: `src/svbench/baselines/data/baseline-v1.yaml` (schema `1`, baseline
-  `2026.11.1`).
-- Seed CPU classes: Intel Xeon Ice Lake / Sapphire Rapids / Emerald Rapids; AMD EPYC
+  `2026.11.2`).
+- Seed CPU classes: Intel Xeon Cascade Lake / Ice Lake / Sapphire Rapids / Emerald Rapids; AMD EPYC
   Milan / Genoa / Turin; Ampere Altra / Altra Max; AWS Graviton3/4.
 - Storage classes: NVMe Gen3/Gen4/Gen5/generic, SATA SSD, HDD.
 - Network classes: 100 Mb/s through 100 Gb/s LAN.

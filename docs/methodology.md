@@ -5,7 +5,7 @@ statistics are computed, and what the results can and cannot prove. The scoring 
 [scoring.md](scoring.md); baseline provenance and calibration are in
 [BASELINES.md](BASELINES.md).
 
-Version: methodology `1.0` (svbench 0.1.0). Scores produced under different methodology
+Version: methodology `1.1` (svbench 0.1.1). Scores produced under different methodology
 versions must not be compared without noting the change.
 
 ---

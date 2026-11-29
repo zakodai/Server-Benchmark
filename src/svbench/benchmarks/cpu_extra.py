@@ -32,11 +32,18 @@ def _json_corpus() -> str:
         "tags": ["cpu", "application", "reproducible"],
         "nested": {"a": [1, 2, 3], "b": {"c": True, "d": None}},
     }
-    rows = [record] * 40000
-    text = json.dumps(rows, separators=(",", ":"))
-    if len(text) < _JSON_CORPUS_MIB * 1024 * 1024:
-        text = json.dumps(rows * 4, separators=(",", ":"))
-    return text[: _JSON_CORPUS_MIB * 1024 * 1024]
+    target = _JSON_CORPUS_MIB * 1024 * 1024
+    single = json.dumps(record, separators=(",", ":"))
+    count = max(1, (target - 2) // (len(single) + 1))
+    text = json.dumps([record] * count, separators=(",", ":"))
+    # Never truncate JSON: a partial corpus is invalid input to json.loads.
+    while len(text) > target and count > 1:
+        count -= 1
+        text = json.dumps([record] * count, separators=(",", ":"))
+    while len(text) + len(single) + 1 <= target:
+        count += 1
+        text = json.dumps([record] * count, separators=(",", ":"))
+    return text
 
 
 class CPUApplicationBenchmark(Benchmark):

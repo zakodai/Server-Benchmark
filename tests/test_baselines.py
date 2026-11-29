@@ -46,6 +46,23 @@ def test_cpu_match_exact(epyc_hardware) -> None:
     assert match.confidence_label == "High"
 
 
+def test_cascade_lake_vcpu_slice_can_match(epyc_hardware) -> None:
+    hardware = epyc_hardware
+    hardware.cpu.model = "Intel(R) Xeon(R) Silver 4216 CPU @ 2.10GHz"
+    hardware.cpu.vendor = "GenuineIntel"
+    hardware.cpu.microarchitecture = "Intel Cascade Lake-SP"
+    hardware.cpu.sockets = 8
+    hardware.cpu.physical_cores = 8
+    hardware.cpu.cores_per_socket = 1
+    hardware.memory.speed_mts = None
+    db = load_baseline_db()
+    cls, match = match_cpu(db, hardware, 0.35)
+    assert cls is not None
+    assert cls.id == "intel-xeon-silver-4216-1s-ddr4-2400"
+    assert match.confidence >= 0.35
+    assert match.confidence_label in {"Medium", "Low"}
+
+
 def test_cpu_match_far_below_threshold(epyc_hardware) -> None:
     hardware = epyc_hardware
     hardware.cpu.model = "Some Unlisted CPU 9999"

@@ -13,6 +13,7 @@ import socket
 import threading
 import time
 from pathlib import Path
+from typing import Any, cast
 
 from svbench.benchmarks.base import Benchmark, MetricSpec, PlanItem, Sampler, SkippedBenchmark
 from svbench.benchmarks.context import RunContext
@@ -186,7 +187,7 @@ class SystemBenchmark(Benchmark):
     def _fork_rate(seconds: float) -> float:
         deadline = time.perf_counter() + seconds
         count = 0
-        fork = os.fork  # type: ignore[attr-defined]
+        fork = cast(Any, os).fork
         while time.perf_counter() < deadline:
             pid = fork()
             if pid == 0:
@@ -331,7 +332,7 @@ class SystemBenchmark(Benchmark):
         in_r, in_w = os.pipe()
         out_r, out_w = os.pipe()
         started = time.perf_counter()
-        fork = os.fork  # type: ignore[attr-defined]
+        fork = cast(Any, os).fork
         pid = fork()
         if pid == 0:
             try:

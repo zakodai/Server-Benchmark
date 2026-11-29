@@ -9,7 +9,7 @@ band, direction, unit, methodology note and provenance.
 ## 1. Location and loading
 
 - Packaged seed: `src/svbench/baselines/data/baseline-v1.yaml`
-- Schema: `1`, baseline version `2026.11.1`
+- Schema: `1`, baseline version `2026.11.2`
 - Runtime loading:
   ```python
   load_baseline_db(user_path=None)
@@ -151,6 +151,7 @@ CPU/memory:
 - `amd-epyc-7763-2s-ddr4-3200`
 - `amd-epyc-7543-2s-ddr4-3200`
 - `amd-epyc-9755-2s-ddr5-6000`
+- `intel-xeon-silver-4216-1s-ddr4-2400`
 - `intel-xeon-platinum-8380-2s-ddr4-3200`
 - `intel-xeon-gold-6338-2s-ddr4-3200`
 - `intel-xeon-platinum-8480-2s-ddr5-4800`

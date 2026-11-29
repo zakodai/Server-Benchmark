@@ -650,8 +650,8 @@ class RunResult:
     profile: str = "standard"
     created_at: str = field(default_factory=iso_now)
     schema_version: int = 1
-    tool_version: str = "0.1.0"
-    methodology_version: str = "1.0"
+    tool_version: str = "0.1.1"
+    methodology_version: str = "1.1"
     hostname: str | None = None
     hardware_id: str = ""
     hardware: HardwareInfo = field(default_factory=HardwareInfo)

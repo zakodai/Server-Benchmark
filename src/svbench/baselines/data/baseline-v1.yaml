@@ -1,5 +1,5 @@
 schema_version: 1
-baseline_version: 2026.11.1
+baseline_version: 2026.11.2
 provenance: Seed baseline database for svbench. Values are curated editorial expectations for the exact standardized workloads,
   not measured samples from this host. They are intentionally wide (p5-p95) and versioned. Calibrate with your own fleet using
   `svbench baseline add` or --baseline-file. See docs/BASELINES.md.
@@ -2082,3 +2082,82 @@ classes:
       direction: lower
       unit: ms
       method: iperf3 UDP jitter
+- id: intel-xeon-silver-4216-1s-ddr4-2400
+  kind: cpu
+  name: Intel Xeon Silver 4216
+  vendor: intel
+  models:
+  - Xeon Silver 4216
+  microarchitecture: Intel Cascade Lake-SP
+  microarchitecture_family: intel-cascade-lake
+  sockets: 1
+  cores_per_socket: 16
+  cores_total: 16
+  memory_type: DDR4
+  memory_speed_mts: 2400
+  confidence: 0.78
+  provenance: Curated 1S Cascade Lake class for the Silver 4216 (16C, no SHA-NI assumption). VM slices use per-worker scaling
+    and report the virtualization shortfall separately. Provisional until locally calibrated.
+  match:
+    environment: bare-metal
+  metrics:
+    cpu.single.sha256_mb_s:
+      expected: 350
+      p5: 259.0
+      p95: 462.0
+      direction: higher
+      unit: MiB/s
+      method: SHA-256 over 16 MiB via CPython/OpenSSL, one thread; Cascade Lake without SHA-NI
+    cpu.multi.sha256_mb_s:
+      expected: 5000
+      p5: 3200.0
+      p95: 6500.0
+      direction: higher
+      unit: MiB/s
+      method: 16 worker processes, aggregate SHA-256; scales for available vCPUs
+      workers: 16
+      per_worker: true
+    cpu.single.zlib_mb_s:
+      expected: 160
+      p5: 120.0
+      p95: 208.0
+      direction: higher
+      unit: MiB/s
+      method: zlib level 6 over 8 MiB compressible corpus
+    cpu.single.prime_sieve_mops_s:
+      expected: 85
+      p5: 62.05
+      p95: 110.5
+      direction: higher
+      unit: Mops/s
+      method: CPython prime sieve below 2,000,000
+    mem.copy_mb_s:
+      expected: 7000
+      p5: 4550.0
+      p95: 9520.0
+      direction: higher
+      unit: MiB/s
+      method: libc memmove, 256 MiB, one thread
+    mem.copy_multi_mb_s:
+      expected: 24000
+      p5: 13200.0
+      p95: 31920.0
+      direction: higher
+      unit: MiB/s
+      method: 16 threads, independent 16 MiB buffers
+      workers: 16
+      per_worker: true
+    mem.latency_ns:
+      expected: 100
+      p5: 88.0
+      p95: 160.0
+      direction: lower
+      unit: ns
+      method: dependent-load pointer chase over 256 MiB
+    mem.stream_triad_mb_s:
+      expected: 9000
+      p5: 5850.0
+      p95: 12600.0
+      direction: higher
+      unit: MiB/s
+      method: single-thread STREAM triad over 256 MiB

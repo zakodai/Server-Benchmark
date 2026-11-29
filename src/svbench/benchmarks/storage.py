@@ -26,7 +26,7 @@ import time
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 from svbench.benchmarks.base import Benchmark, MetricSpec, PlanItem, Sampler, SkippedBenchmark
 from svbench.benchmarks.context import RunContext
@@ -164,7 +164,7 @@ def _stat_size(path: Path) -> int | None:
 
             fd = os.open(path, os.O_RDONLY)
             try:
-                ioctl = fcntl.ioctl  # type: ignore[attr-defined]
+                ioctl = cast(Any, fcntl).ioctl
                 raw = ioctl(fd, 0x80081272, b"\x00" * 8)
                 return int(struct.unpack("Q", raw)[0])
             finally:
@@ -377,6 +377,9 @@ class Workload:
         self, fio: str, target: StorageTarget, duration: float, warmup: bool = False
     ) -> list[str]:
         runtime = max(1, int(math.ceil(duration)))
+        # Keep this command deliberately minimal. Every added global fio flag
+        # is another version/parse compatibility risk; only options required
+        # for the measurement or safety are included.
         args = [
             fio,
             f"--name=svbench-{self.key.replace('.', '-')}",
@@ -389,15 +392,10 @@ class Workload:
             f"--direct={0 if self.buffered else 1}",
             "--time_based",
             f"--runtime={runtime}",
-            "--ramp_time=0",
             f"--size={target.region_bytes}",
             f"--offset={target.offset_bytes}",
             "--allow_file_create=0",
-            "--randrepeat",
-            "--norandommap",
-            "--group_reporting",
             "--output-format=json",
-            "--eta=never",
         ]
         if self.direction == "read" and self.read_fraction >= 1.0:
             args.append("--readonly")
@@ -699,7 +697,10 @@ class StorageBenchmark(Benchmark):
                     metadata={"size_bytes": target.region_bytes},
                 )
             )
-        result.status = "ok" if result.metrics else "invalid"
+        if not result.metrics:
+            result.status = "invalid"
+        elif result.status != "partial":
+            result.status = "ok"
         return result
 
     def _run_matrix(

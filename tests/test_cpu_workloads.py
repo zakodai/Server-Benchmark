@@ -31,10 +31,14 @@ def test_prime_sieve_counts_known_primes() -> None:
     assert _prime_until(0.01) > 0
 
 
-def test_json_application_corpus() -> None:
+def test_json_application_corpus_is_valid_json() -> None:
+    import json
+
     text = _json_corpus()
-    assert len(text) == 8 * 1024 * 1024
+    assert 7 * 1024 * 1024 < len(text) <= 8 * 1024 * 1024
     assert text.startswith("[")
+    parsed = json.loads(text)
+    assert isinstance(parsed, list) and parsed
 
 
 def test_perf_csv_parse() -> None:

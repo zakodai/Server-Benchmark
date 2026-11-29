@@ -80,12 +80,23 @@ jobs:
           for category, benchmark in required.items():
               files = glob.glob(f"smoke/{category}/*.json")
               if not files:
+                  print(f"::error title={category}-smoke::no JSON artifact")
                   raise SystemExit(f"no JSON for {category}")
               data = json.load(open(files[0], encoding="utf-8"))
               match = [b for b in data["benchmarks"] if b["benchmark_id"] == benchmark]
-              if not match or match[0]["status"] not in {"ok", "partial"}:
-                  raise SystemExit(f"{category} smoke failed: {match}")
-              print(category, match[0]["status"], len(match[0]["metrics"]), "metrics")
+              if not match:
+                  print(f"::error title={category}-smoke::benchmark missing")
+                  raise SystemExit(f"{category} benchmark missing")
+              record = match[0]
+              if category == "storage":
+                  expected_major = record["status"] == "ok" and len(record["metrics"]) >= 4
+              else:
+                  expected_major = record["status"] in {"ok", "partial"} and len(record["metrics"]) >= 1
+              if not expected_major:
+                  detail = "; ".join(record.get("errors", []) + record.get("warnings", []))[:900]
+                  print(f"::error title={category}-smoke::{detail}")
+                  raise SystemExit(f"{category} smoke failed: {record['status']} {len(record['metrics'])} metrics: {detail}")
+              print(category, record["status"], len(record["metrics"]), "metrics")
           PY
       - name: Upload smoke artifacts
         uses: actions/upload-artifact@v4

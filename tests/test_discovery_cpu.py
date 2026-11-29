@@ -50,3 +50,18 @@ def test_unknown_model_falls_back() -> None:
     name, source = decode_microarchitecture("GenuineIntel", 6, 0xAA, "Mystery CPU")
     assert "unknown" in name.lower()
     assert source in {"vendor-only", "cpuid-family-model"}
+
+
+def test_xeon_model_generations_do_not_overmatch() -> None:
+    from svbench.discovery.tables import decode_microarchitecture
+
+    cases = {
+        "Intel(R) Xeon(R) Silver 4216 CPU @ 2.10GHz": "Cascade Lake",
+        "Intel(R) Xeon(R) Gold 6338 CPU @ 2.00GHz": "Ice Lake",
+        "Intel(R) Xeon(R) Platinum 8480+": "Sapphire Rapids",
+        "Intel(R) Xeon(R) Platinum 8592+": "Emerald Rapids",
+        "Intel(R) Xeon(R) 6716P": "Xeon 6",
+    }
+    for model, expected in cases.items():
+        name, _source = decode_microarchitecture("GenuineIntel", 6, 0x55, model)
+        assert expected in name, (model, name)

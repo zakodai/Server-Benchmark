@@ -251,6 +251,16 @@ def _system_category(
                 "performance governor keeps frequency scaling decisions out of the measurement",
             )
         )
+    elif hardware.virtualization.is_virtualized:
+        factors.append(
+            (
+                "governor",
+                "CPU governor is not exposed inside the VM/container and is host-controlled",
+                90.0,
+                "guest-visible performance is inherited from the host; a missing guest cpufreq policy "
+                "is not a guest configuration defect",
+            )
+        )
     else:
         factors.append(
             ("governor", "CPU governor unavailable", 50.0, "could not read cpufreq policy")
@@ -267,6 +277,9 @@ def _system_category(
     elif cpu.turbo_enabled is False:
         turbo_score = 20.0
         turbo_note = "turbo/boost is disabled unexpectedly"
+    elif hardware.virtualization.is_virtualized:
+        turbo_score = 85.0
+        turbo_note = "turbo/boost is not exposed inside the VM; host-controlled"
     else:
         turbo_score = 75.0
         turbo_note = "turbo state could not be read"
