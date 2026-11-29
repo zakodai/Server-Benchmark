@@ -42,8 +42,8 @@ to a disk unless you explicitly opt in.
 ## Install
 
 ```bash
-git clone https://github.com/<YOUR_GITHUB_USERNAME>/svbench.git
-cd svbench
+git clone https://github.com/zakodai/Server-Benchmark.git
+cd Server-Benchmark
 python3.11 -m venv .venv
 . .venv/bin/activate
 pip install -e ".[dev]"
@@ -65,7 +65,7 @@ sudo apt-get install -y python3 python3-venv python3-pip git \
 # 2. Clone and install into /opt/svbench
 sudo mkdir -p /opt/svbench
 sudo chown "$USER":"$USER" /opt/svbench
-git clone https://github.com/<YOUR_GITHUB_USERNAME>/svbench.git /opt/svbench/src
+git clone https://github.com/zakodai/Server-Benchmark.git /opt/svbench/src
 python3 -m venv /opt/svbench/venv
 /opt/svbench/venv/bin/pip install --upgrade pip
 /opt/svbench/venv/bin/pip install /opt/svbench/src
