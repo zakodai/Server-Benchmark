@@ -1,0 +1,2084 @@
+schema_version: 1
+baseline_version: 2026.11.1
+provenance: Seed baseline database for svbench. Values are curated editorial expectations for the exact standardized workloads,
+  not measured samples from this host. They are intentionally wide (p5-p95) and versioned. Calibrate with your own fleet using
+  `svbench baseline add` or --baseline-file. See docs/BASELINES.md.
+category_weights:
+  cpu: 0.35
+  memory: 0.2
+  storage: 0.25
+  network: 0.1
+  system: 0.1
+classes:
+- id: amd-epyc-9654-2s-ddr5-4800
+  kind: cpu
+  name: AMD EPYC 9654
+  vendor: amd
+  models:
+  - EPYC 9654
+  microarchitecture: AMD Zen 4 (Genoa)
+  microarchitecture_family: amd-zen4
+  sockets: 2
+  cores_per_socket: 96
+  cores_total: 192
+  memory_type: DDR5
+  memory_speed_mts: 4800
+  confidence: 0.86
+  provenance: Curated editorial range from public vendor specifications and published benchmark classes; provisional until
+    locally calibrated. See docs/BASELINES.md.
+  match:
+    environment: bare-metal
+  metrics:
+    cpu.single.sha256_mb_s:
+      expected: 2100
+      p5: 1470.0
+      p95: 2730.0
+      direction: higher
+      unit: MiB/s
+      method: SHA-256 over 16 MiB via CPython/OpenSSL, one pinned thread
+    cpu.multi.sha256_mb_s:
+      expected: 30000
+      p5: 19500.0
+      p95: 39000.0
+      direction: higher
+      unit: MiB/s
+      method: 16 worker processes pinning allowed CPUs, aggregate SHA-256
+      workers: 16
+      per_worker: true
+    cpu.single.zlib_mb_s:
+      expected: 330
+      p5: 247.5
+      p95: 429.0
+      direction: higher
+      unit: MiB/s
+      method: zlib level 6 over 8 MiB compressible JSON-like corpus
+    cpu.single.prime_sieve_mops_s:
+      expected: 175
+      p5: 126.0
+      p95: 227.5
+      direction: higher
+      unit: Mops/s
+      method: Eratosthenes sieve below 2,000,000 in CPython 3.11
+    mem.copy_mb_s:
+      expected: 18000
+      p5: 12600.0
+      p95: 24300.0
+      direction: higher
+      unit: MiB/s
+      method: libc memmove of a 256 MiB buffer, source bytes; one thread
+    mem.copy_multi_mb_s:
+      expected: 330000
+      p5: 214500.0
+      p95: 445500.0
+      direction: higher
+      unit: MiB/s
+      method: 16 threads, 16 MiB buffer each, aggregate memmove
+      workers: 16
+      per_worker: true
+    mem.latency_ns:
+      expected: 120
+      p5: 105.6
+      p95: 180.0
+      direction: lower
+      unit: ns
+      method: dependent-load pointer chase over 256 MiB, native C
+    mem.stream_triad_mb_s:
+      expected: 20000
+      p5: 14000.0
+      p95: 27000.0
+      direction: higher
+      unit: MiB/s
+      method: single-thread STREAM triad over 256 MiB arrays, 3x traffic counted
+- id: amd-epyc-9354-2s-ddr5-4800
+  kind: cpu
+  name: AMD EPYC 9354
+  vendor: amd
+  models:
+  - EPYC 9354
+  microarchitecture: AMD Zen 4 (Genoa)
+  microarchitecture_family: amd-zen4
+  sockets: 2
+  cores_per_socket: 32
+  cores_total: 64
+  memory_type: DDR5
+  memory_speed_mts: 4800
+  confidence: 0.83
+  provenance: Curated editorial range from public vendor specifications and published benchmark classes; provisional until
+    locally calibrated. See docs/BASELINES.md.
+  match:
+    environment: bare-metal
+  metrics:
+    cpu.single.sha256_mb_s:
+      expected: 2000
+      p5: 1400.0
+      p95: 2600.0
+      direction: higher
+      unit: MiB/s
+      method: SHA-256 over 16 MiB via CPython/OpenSSL, one pinned thread
+    cpu.multi.sha256_mb_s:
+      expected: 27000
+      p5: 17550.0
+      p95: 35100.0
+      direction: higher
+      unit: MiB/s
+      method: 16 worker processes pinning allowed CPUs, aggregate SHA-256
+      workers: 16
+      per_worker: true
+    cpu.single.zlib_mb_s:
+      expected: 320
+      p5: 240.0
+      p95: 416.0
+      direction: higher
+      unit: MiB/s
+      method: zlib level 6 over 8 MiB compressible JSON-like corpus
+    cpu.single.prime_sieve_mops_s:
+      expected: 170
+      p5: 122.4
+      p95: 221.0
+      direction: higher
+      unit: Mops/s
+      method: Eratosthenes sieve below 2,000,000 in CPython 3.11
+    mem.copy_mb_s:
+      expected: 17000
+      p5: 11900.0
+      p95: 22950.0
+      direction: higher
+      unit: MiB/s
+      method: libc memmove of a 256 MiB buffer, source bytes; one thread
+    mem.copy_multi_mb_s:
+      expected: 300000
+      p5: 195000.0
+      p95: 405000.0
+      direction: higher
+      unit: MiB/s
+      method: 16 threads, 16 MiB buffer each, aggregate memmove
+      workers: 16
+      per_worker: true
+    mem.latency_ns:
+      expected: 125
+      p5: 110.0
+      p95: 187.5
+      direction: lower
+      unit: ns
+      method: dependent-load pointer chase over 256 MiB, native C
+    mem.stream_triad_mb_s:
+      expected: 19000
+      p5: 13300.0
+      p95: 25650.0
+      direction: higher
+      unit: MiB/s
+      method: single-thread STREAM triad over 256 MiB arrays, 3x traffic counted
+- id: amd-epyc-7763-2s-ddr4-3200
+  kind: cpu
+  name: AMD EPYC 7763
+  vendor: amd
+  models:
+  - EPYC 7763
+  microarchitecture: AMD Zen 3 (Milan)
+  microarchitecture_family: amd-zen3
+  sockets: 2
+  cores_per_socket: 64
+  cores_total: 128
+  memory_type: DDR4
+  memory_speed_mts: 3200
+  confidence: 0.84
+  provenance: Curated editorial range from public vendor specifications and published benchmark classes; provisional until
+    locally calibrated. See docs/BASELINES.md.
+  match:
+    environment: bare-metal
+  metrics:
+    cpu.single.sha256_mb_s:
+      expected: 1900
+      p5: 1330.0
+      p95: 2470.0
+      direction: higher
+      unit: MiB/s
+      method: SHA-256 over 16 MiB via CPython/OpenSSL, one pinned thread
+    cpu.multi.sha256_mb_s:
+      expected: 23000
+      p5: 14950.0
+      p95: 29900.0
+      direction: higher
+      unit: MiB/s
+      method: 16 worker processes pinning allowed CPUs, aggregate SHA-256
+      workers: 16
+      per_worker: true
+    cpu.single.zlib_mb_s:
+      expected: 300
+      p5: 225.0
+      p95: 390.0
+      direction: higher
+      unit: MiB/s
+      method: zlib level 6 over 8 MiB compressible JSON-like corpus
+    cpu.single.prime_sieve_mops_s:
+      expected: 160
+      p5: 115.2
+      p95: 208.0
+      direction: higher
+      unit: Mops/s
+      method: Eratosthenes sieve below 2,000,000 in CPython 3.11
+    mem.copy_mb_s:
+      expected: 16000
+      p5: 11200.0
+      p95: 21600.0
+      direction: higher
+      unit: MiB/s
+      method: libc memmove of a 256 MiB buffer, source bytes; one thread
+    mem.copy_multi_mb_s:
+      expected: 210000
+      p5: 136500.0
+      p95: 283500.0
+      direction: higher
+      unit: MiB/s
+      method: 16 threads, 16 MiB buffer each, aggregate memmove
+      workers: 16
+      per_worker: true
+    mem.latency_ns:
+      expected: 135
+      p5: 118.8
+      p95: 202.5
+      direction: lower
+      unit: ns
+      method: dependent-load pointer chase over 256 MiB, native C
+    mem.stream_triad_mb_s:
+      expected: 15000
+      p5: 10500.0
+      p95: 20250.0
+      direction: higher
+      unit: MiB/s
+      method: single-thread STREAM triad over 256 MiB arrays, 3x traffic counted
+- id: amd-epyc-7543-2s-ddr4-3200
+  kind: cpu
+  name: AMD EPYC 7543
+  vendor: amd
+  models:
+  - EPYC 7543
+  microarchitecture: AMD Zen 3 (Milan)
+  microarchitecture_family: amd-zen3
+  sockets: 2
+  cores_per_socket: 32
+  cores_total: 64
+  memory_type: DDR4
+  memory_speed_mts: 3200
+  confidence: 0.82
+  provenance: Curated editorial range from public vendor specifications and published benchmark classes; provisional until
+    locally calibrated. See docs/BASELINES.md.
+  match:
+    environment: bare-metal
+  metrics:
+    cpu.single.sha256_mb_s:
+      expected: 1850
+      p5: 1295.0
+      p95: 2405.0
+      direction: higher
+      unit: MiB/s
+      method: SHA-256 over 16 MiB via CPython/OpenSSL, one pinned thread
+    cpu.multi.sha256_mb_s:
+      expected: 22000
+      p5: 14300.0
+      p95: 28600.0
+      direction: higher
+      unit: MiB/s
+      method: 16 worker processes pinning allowed CPUs, aggregate SHA-256
+      workers: 16
+      per_worker: true
+    cpu.single.zlib_mb_s:
+      expected: 295
+      p5: 221.25
+      p95: 383.5
+      direction: higher
+      unit: MiB/s
+      method: zlib level 6 over 8 MiB compressible JSON-like corpus
+    cpu.single.prime_sieve_mops_s:
+      expected: 158
+      p5: 113.76
+      p95: 205.4
+      direction: higher
+      unit: Mops/s
+      method: Eratosthenes sieve below 2,000,000 in CPython 3.11
+    mem.copy_mb_s:
+      expected: 15500
+      p5: 10850.0
+      p95: 20925.0
+      direction: higher
+      unit: MiB/s
+      method: libc memmove of a 256 MiB buffer, source bytes; one thread
+    mem.copy_multi_mb_s:
+      expected: 200000
+      p5: 130000.0
+      p95: 270000.0
+      direction: higher
+      unit: MiB/s
+      method: 16 threads, 16 MiB buffer each, aggregate memmove
+      workers: 16
+      per_worker: true
+    mem.latency_ns:
+      expected: 135
+      p5: 118.8
+      p95: 202.5
+      direction: lower
+      unit: ns
+      method: dependent-load pointer chase over 256 MiB, native C
+    mem.stream_triad_mb_s:
+      expected: 14500
+      p5: 10150.0
+      p95: 19575.0
+      direction: higher
+      unit: MiB/s
+      method: single-thread STREAM triad over 256 MiB arrays, 3x traffic counted
+- id: amd-epyc-9755-2s-ddr5-6000
+  kind: cpu
+  name: AMD EPYC 9755
+  vendor: amd
+  models:
+  - EPYC 9755
+  microarchitecture: AMD Zen 5 (Turin)
+  microarchitecture_family: amd-zen5
+  sockets: 2
+  cores_per_socket: 128
+  cores_total: 256
+  memory_type: DDR5
+  memory_speed_mts: 6000
+  confidence: 0.8
+  provenance: Curated editorial range from public vendor specifications and published benchmark classes; provisional until
+    locally calibrated. See docs/BASELINES.md.
+  match:
+    environment: bare-metal
+  metrics:
+    cpu.single.sha256_mb_s:
+      expected: 2300
+      p5: 1610.0
+      p95: 2990.0
+      direction: higher
+      unit: MiB/s
+      method: SHA-256 over 16 MiB via CPython/OpenSSL, one pinned thread
+    cpu.multi.sha256_mb_s:
+      expected: 34000
+      p5: 22100.0
+      p95: 44200.0
+      direction: higher
+      unit: MiB/s
+      method: 16 worker processes pinning allowed CPUs, aggregate SHA-256
+      workers: 16
+      per_worker: true
+    cpu.single.zlib_mb_s:
+      expected: 360
+      p5: 270.0
+      p95: 468.0
+      direction: higher
+      unit: MiB/s
+      method: zlib level 6 over 8 MiB compressible JSON-like corpus
+    cpu.single.prime_sieve_mops_s:
+      expected: 190
+      p5: 136.8
+      p95: 247.0
+      direction: higher
+      unit: Mops/s
+      method: Eratosthenes sieve below 2,000,000 in CPython 3.11
+    mem.copy_mb_s:
+      expected: 20000
+      p5: 14000.0
+      p95: 27000.0
+      direction: higher
+      unit: MiB/s
+      method: libc memmove of a 256 MiB buffer, source bytes; one thread
+    mem.copy_multi_mb_s:
+      expected: 400000
+      p5: 260000.0
+      p95: 540000.0
+      direction: higher
+      unit: MiB/s
+      method: 16 threads, 16 MiB buffer each, aggregate memmove
+      workers: 16
+      per_worker: true
+    mem.latency_ns:
+      expected: 110
+      p5: 96.8
+      p95: 165.0
+      direction: lower
+      unit: ns
+      method: dependent-load pointer chase over 256 MiB, native C
+    mem.stream_triad_mb_s:
+      expected: 22000
+      p5: 15400.0
+      p95: 29700.0
+      direction: higher
+      unit: MiB/s
+      method: single-thread STREAM triad over 256 MiB arrays, 3x traffic counted
+- id: intel-xeon-platinum-8380-2s-ddr4-3200
+  kind: cpu
+  name: Intel Xeon Platinum 8380
+  vendor: intel
+  models:
+  - Xeon Platinum 8380
+  microarchitecture: Intel Ice Lake-SP
+  microarchitecture_family: intel-ice-lake
+  sockets: 2
+  cores_per_socket: 40
+  cores_total: 80
+  memory_type: DDR4
+  memory_speed_mts: 3200
+  confidence: 0.84
+  provenance: Curated editorial range from public vendor specifications and published benchmark classes; provisional until
+    locally calibrated. See docs/BASELINES.md.
+  match:
+    environment: bare-metal
+  metrics:
+    cpu.single.sha256_mb_s:
+      expected: 1900
+      p5: 1330.0
+      p95: 2470.0
+      direction: higher
+      unit: MiB/s
+      method: SHA-256 over 16 MiB via CPython/OpenSSL, one pinned thread
+    cpu.multi.sha256_mb_s:
+      expected: 24000
+      p5: 15600.0
+      p95: 31200.0
+      direction: higher
+      unit: MiB/s
+      method: 16 worker processes pinning allowed CPUs, aggregate SHA-256
+      workers: 16
+      per_worker: true
+    cpu.single.zlib_mb_s:
+      expected: 300
+      p5: 225.0
+      p95: 390.0
+      direction: higher
+      unit: MiB/s
+      method: zlib level 6 over 8 MiB compressible JSON-like corpus
+    cpu.single.prime_sieve_mops_s:
+      expected: 160
+      p5: 115.2
+      p95: 208.0
+      direction: higher
+      unit: Mops/s
+      method: Eratosthenes sieve below 2,000,000 in CPython 3.11
+    mem.copy_mb_s:
+      expected: 15000
+      p5: 10500.0
+      p95: 20250.0
+      direction: higher
+      unit: MiB/s
+      method: libc memmove of a 256 MiB buffer, source bytes; one thread
+    mem.copy_multi_mb_s:
+      expected: 190000
+      p5: 123500.0
+      p95: 256500.0
+      direction: higher
+      unit: MiB/s
+      method: 16 threads, 16 MiB buffer each, aggregate memmove
+      workers: 16
+      per_worker: true
+    mem.latency_ns:
+      expected: 140
+      p5: 123.2
+      p95: 210.0
+      direction: lower
+      unit: ns
+      method: dependent-load pointer chase over 256 MiB, native C
+    mem.stream_triad_mb_s:
+      expected: 14000
+      p5: 9800.0
+      p95: 18900.0
+      direction: higher
+      unit: MiB/s
+      method: single-thread STREAM triad over 256 MiB arrays, 3x traffic counted
+- id: intel-xeon-gold-6338-2s-ddr4-3200
+  kind: cpu
+  name: Intel Xeon Gold 6338
+  vendor: intel
+  models:
+  - Xeon Gold 6338
+  microarchitecture: Intel Ice Lake-SP
+  microarchitecture_family: intel-ice-lake
+  sockets: 2
+  cores_per_socket: 32
+  cores_total: 64
+  memory_type: DDR4
+  memory_speed_mts: 3200
+  confidence: 0.82
+  provenance: Curated editorial range from public vendor specifications and published benchmark classes; provisional until
+    locally calibrated. See docs/BASELINES.md.
+  match:
+    environment: bare-metal
+  metrics:
+    cpu.single.sha256_mb_s:
+      expected: 1850
+      p5: 1295.0
+      p95: 2405.0
+      direction: higher
+      unit: MiB/s
+      method: SHA-256 over 16 MiB via CPython/OpenSSL, one pinned thread
+    cpu.multi.sha256_mb_s:
+      expected: 23000
+      p5: 14950.0
+      p95: 29900.0
+      direction: higher
+      unit: MiB/s
+      method: 16 worker processes pinning allowed CPUs, aggregate SHA-256
+      workers: 16
+      per_worker: true
+    cpu.single.zlib_mb_s:
+      expected: 295
+      p5: 221.25
+      p95: 383.5
+      direction: higher
+      unit: MiB/s
+      method: zlib level 6 over 8 MiB compressible JSON-like corpus
+    cpu.single.prime_sieve_mops_s:
+      expected: 158
+      p5: 113.76
+      p95: 205.4
+      direction: higher
+      unit: Mops/s
+      method: Eratosthenes sieve below 2,000,000 in CPython 3.11
+    mem.copy_mb_s:
+      expected: 15000
+      p5: 10500.0
+      p95: 20250.0
+      direction: higher
+      unit: MiB/s
+      method: libc memmove of a 256 MiB buffer, source bytes; one thread
+    mem.copy_multi_mb_s:
+      expected: 185000
+      p5: 120250.0
+      p95: 249750.0
+      direction: higher
+      unit: MiB/s
+      method: 16 threads, 16 MiB buffer each, aggregate memmove
+      workers: 16
+      per_worker: true
+    mem.latency_ns:
+      expected: 140
+      p5: 123.2
+      p95: 210.0
+      direction: lower
+      unit: ns
+      method: dependent-load pointer chase over 256 MiB, native C
+    mem.stream_triad_mb_s:
+      expected: 14000
+      p5: 9800.0
+      p95: 18900.0
+      direction: higher
+      unit: MiB/s
+      method: single-thread STREAM triad over 256 MiB arrays, 3x traffic counted
+- id: intel-xeon-platinum-8480-2s-ddr5-4800
+  kind: cpu
+  name: Intel Xeon Platinum 8480+
+  vendor: intel
+  models:
+  - Xeon Platinum 8480+
+  microarchitecture: Intel Sapphire Rapids
+  microarchitecture_family: intel-sapphire-rapids
+  sockets: 2
+  cores_per_socket: 56
+  cores_total: 112
+  memory_type: DDR5
+  memory_speed_mts: 4800
+  confidence: 0.84
+  provenance: Curated editorial range from public vendor specifications and published benchmark classes; provisional until
+    locally calibrated. See docs/BASELINES.md.
+  match:
+    environment: bare-metal
+  metrics:
+    cpu.single.sha256_mb_s:
+      expected: 2400
+      p5: 1680.0
+      p95: 3120.0
+      direction: higher
+      unit: MiB/s
+      method: SHA-256 over 16 MiB via CPython/OpenSSL, one pinned thread
+    cpu.multi.sha256_mb_s:
+      expected: 32000
+      p5: 20800.0
+      p95: 41600.0
+      direction: higher
+      unit: MiB/s
+      method: 16 worker processes pinning allowed CPUs, aggregate SHA-256
+      workers: 16
+      per_worker: true
+    cpu.single.zlib_mb_s:
+      expected: 360
+      p5: 270.0
+      p95: 468.0
+      direction: higher
+      unit: MiB/s
+      method: zlib level 6 over 8 MiB compressible JSON-like corpus
+    cpu.single.prime_sieve_mops_s:
+      expected: 195
+      p5: 140.4
+      p95: 253.5
+      direction: higher
+      unit: Mops/s
+      method: Eratosthenes sieve below 2,000,000 in CPython 3.11
+    mem.copy_mb_s:
+      expected: 18000
+      p5: 12600.0
+      p95: 24300.0
+      direction: higher
+      unit: MiB/s
+      method: libc memmove of a 256 MiB buffer, source bytes; one thread
+    mem.copy_multi_mb_s:
+      expected: 260000
+      p5: 169000.0
+      p95: 351000.0
+      direction: higher
+      unit: MiB/s
+      method: 16 threads, 16 MiB buffer each, aggregate memmove
+      workers: 16
+      per_worker: true
+    mem.latency_ns:
+      expected: 120
+      p5: 105.6
+      p95: 180.0
+      direction: lower
+      unit: ns
+      method: dependent-load pointer chase over 256 MiB, native C
+    mem.stream_triad_mb_s:
+      expected: 18000
+      p5: 12600.0
+      p95: 24300.0
+      direction: higher
+      unit: MiB/s
+      method: single-thread STREAM triad over 256 MiB arrays, 3x traffic counted
+- id: intel-xeon-gold-6430-2s-ddr5-4800
+  kind: cpu
+  name: Intel Xeon Gold 6430
+  vendor: intel
+  models:
+  - Xeon Gold 6430
+  microarchitecture: Intel Sapphire Rapids
+  microarchitecture_family: intel-sapphire-rapids
+  sockets: 2
+  cores_per_socket: 32
+  cores_total: 64
+  memory_type: DDR5
+  memory_speed_mts: 4800
+  confidence: 0.82
+  provenance: Curated editorial range from public vendor specifications and published benchmark classes; provisional until
+    locally calibrated. See docs/BASELINES.md.
+  match:
+    environment: bare-metal
+  metrics:
+    cpu.single.sha256_mb_s:
+      expected: 2350
+      p5: 1645.0
+      p95: 3055.0
+      direction: higher
+      unit: MiB/s
+      method: SHA-256 over 16 MiB via CPython/OpenSSL, one pinned thread
+    cpu.multi.sha256_mb_s:
+      expected: 31000
+      p5: 20150.0
+      p95: 40300.0
+      direction: higher
+      unit: MiB/s
+      method: 16 worker processes pinning allowed CPUs, aggregate SHA-256
+      workers: 16
+      per_worker: true
+    cpu.single.zlib_mb_s:
+      expected: 350
+      p5: 262.5
+      p95: 455.0
+      direction: higher
+      unit: MiB/s
+      method: zlib level 6 over 8 MiB compressible JSON-like corpus
+    cpu.single.prime_sieve_mops_s:
+      expected: 190
+      p5: 136.8
+      p95: 247.0
+      direction: higher
+      unit: Mops/s
+      method: Eratosthenes sieve below 2,000,000 in CPython 3.11
+    mem.copy_mb_s:
+      expected: 17500
+      p5: 12250.0
+      p95: 23625.0
+      direction: higher
+      unit: MiB/s
+      method: libc memmove of a 256 MiB buffer, source bytes; one thread
+    mem.copy_multi_mb_s:
+      expected: 250000
+      p5: 162500.0
+      p95: 337500.0
+      direction: higher
+      unit: MiB/s
+      method: 16 threads, 16 MiB buffer each, aggregate memmove
+      workers: 16
+      per_worker: true
+    mem.latency_ns:
+      expected: 120
+      p5: 105.6
+      p95: 180.0
+      direction: lower
+      unit: ns
+      method: dependent-load pointer chase over 256 MiB, native C
+    mem.stream_triad_mb_s:
+      expected: 17500
+      p5: 12250.0
+      p95: 23625.0
+      direction: higher
+      unit: MiB/s
+      method: single-thread STREAM triad over 256 MiB arrays, 3x traffic counted
+- id: intel-xeon-platinum-8592-2s-ddr5-5600
+  kind: cpu
+  name: Intel Xeon Platinum 8592+
+  vendor: intel
+  models:
+  - Xeon Platinum 8592+
+  microarchitecture: Intel Emerald Rapids
+  microarchitecture_family: intel-emerald-rapids
+  sockets: 2
+  cores_per_socket: 64
+  cores_total: 128
+  memory_type: DDR5
+  memory_speed_mts: 5600
+  confidence: 0.82
+  provenance: Curated editorial range from public vendor specifications and published benchmark classes; provisional until
+    locally calibrated. See docs/BASELINES.md.
+  match:
+    environment: bare-metal
+  metrics:
+    cpu.single.sha256_mb_s:
+      expected: 2500
+      p5: 1750.0
+      p95: 3250.0
+      direction: higher
+      unit: MiB/s
+      method: SHA-256 over 16 MiB via CPython/OpenSSL, one pinned thread
+    cpu.multi.sha256_mb_s:
+      expected: 34000
+      p5: 22100.0
+      p95: 44200.0
+      direction: higher
+      unit: MiB/s
+      method: 16 worker processes pinning allowed CPUs, aggregate SHA-256
+      workers: 16
+      per_worker: true
+    cpu.single.zlib_mb_s:
+      expected: 375
+      p5: 281.25
+      p95: 487.5
+      direction: higher
+      unit: MiB/s
+      method: zlib level 6 over 8 MiB compressible JSON-like corpus
+    cpu.single.prime_sieve_mops_s:
+      expected: 205
+      p5: 147.6
+      p95: 266.5
+      direction: higher
+      unit: Mops/s
+      method: Eratosthenes sieve below 2,000,000 in CPython 3.11
+    mem.copy_mb_s:
+      expected: 19000
+      p5: 13300.0
+      p95: 25650.0
+      direction: higher
+      unit: MiB/s
+      method: libc memmove of a 256 MiB buffer, source bytes; one thread
+    mem.copy_multi_mb_s:
+      expected: 300000
+      p5: 195000.0
+      p95: 405000.0
+      direction: higher
+      unit: MiB/s
+      method: 16 threads, 16 MiB buffer each, aggregate memmove
+      workers: 16
+      per_worker: true
+    mem.latency_ns:
+      expected: 110
+      p5: 96.8
+      p95: 165.0
+      direction: lower
+      unit: ns
+      method: dependent-load pointer chase over 256 MiB, native C
+    mem.stream_triad_mb_s:
+      expected: 20000
+      p5: 14000.0
+      p95: 27000.0
+      direction: higher
+      unit: MiB/s
+      method: single-thread STREAM triad over 256 MiB arrays, 3x traffic counted
+- id: ampere-altra-80-1s-ddr4-3200
+  kind: cpu
+  name: Ampere Altra 80-core
+  vendor: ampere
+  models:
+  - Altra
+  microarchitecture: Ampere Altra (Neoverse N1)
+  microarchitecture_family: arm-neoverse-n1
+  sockets: 1
+  cores_per_socket: 80
+  cores_total: 80
+  memory_type: DDR4
+  memory_speed_mts: 3200
+  confidence: 0.78
+  provenance: Curated editorial range from public vendor specifications and published benchmark classes; provisional until
+    locally calibrated. See docs/BASELINES.md.
+  match:
+    environment: bare-metal
+  metrics:
+    cpu.single.sha256_mb_s:
+      expected: 1250
+      p5: 875.0
+      p95: 1625.0
+      direction: higher
+      unit: MiB/s
+      method: SHA-256 over 16 MiB via CPython/OpenSSL, one pinned thread
+    cpu.multi.sha256_mb_s:
+      expected: 16000
+      p5: 10400.0
+      p95: 20800.0
+      direction: higher
+      unit: MiB/s
+      method: 16 worker processes pinning allowed CPUs, aggregate SHA-256
+      workers: 16
+      per_worker: true
+    cpu.single.zlib_mb_s:
+      expected: 230
+      p5: 172.5
+      p95: 299.0
+      direction: higher
+      unit: MiB/s
+      method: zlib level 6 over 8 MiB compressible JSON-like corpus
+    cpu.single.prime_sieve_mops_s:
+      expected: 120
+      p5: 86.4
+      p95: 156.0
+      direction: higher
+      unit: Mops/s
+      method: Eratosthenes sieve below 2,000,000 in CPython 3.11
+    mem.copy_mb_s:
+      expected: 11000
+      p5: 7700.0
+      p95: 14850.0
+      direction: higher
+      unit: MiB/s
+      method: libc memmove of a 256 MiB buffer, source bytes; one thread
+    mem.copy_multi_mb_s:
+      expected: 110000
+      p5: 71500.0
+      p95: 148500.0
+      direction: higher
+      unit: MiB/s
+      method: 16 threads, 16 MiB buffer each, aggregate memmove
+      workers: 16
+      per_worker: true
+    mem.latency_ns:
+      expected: 150
+      p5: 132.0
+      p95: 225.0
+      direction: lower
+      unit: ns
+      method: dependent-load pointer chase over 256 MiB, native C
+    mem.stream_triad_mb_s:
+      expected: 11000
+      p5: 7700.0
+      p95: 14850.0
+      direction: higher
+      unit: MiB/s
+      method: single-thread STREAM triad over 256 MiB arrays, 3x traffic counted
+- id: ampere-altra-max-128-1s-ddr4-3200
+  kind: cpu
+  name: Ampere Altra Max 128-core
+  vendor: ampere
+  models:
+  - Altra Max
+  microarchitecture: Ampere Altra Max (Neoverse N1)
+  microarchitecture_family: arm-neoverse-n1
+  sockets: 1
+  cores_per_socket: 128
+  cores_total: 128
+  memory_type: DDR4
+  memory_speed_mts: 3200
+  confidence: 0.78
+  provenance: Curated editorial range from public vendor specifications and published benchmark classes; provisional until
+    locally calibrated. See docs/BASELINES.md.
+  match:
+    environment: bare-metal
+  metrics:
+    cpu.single.sha256_mb_s:
+      expected: 1250
+      p5: 875.0
+      p95: 1625.0
+      direction: higher
+      unit: MiB/s
+      method: SHA-256 over 16 MiB via CPython/OpenSSL, one pinned thread
+    cpu.multi.sha256_mb_s:
+      expected: 17000
+      p5: 11050.0
+      p95: 22100.0
+      direction: higher
+      unit: MiB/s
+      method: 16 worker processes pinning allowed CPUs, aggregate SHA-256
+      workers: 16
+      per_worker: true
+    cpu.single.zlib_mb_s:
+      expected: 230
+      p5: 172.5
+      p95: 299.0
+      direction: higher
+      unit: MiB/s
+      method: zlib level 6 over 8 MiB compressible JSON-like corpus
+    cpu.single.prime_sieve_mops_s:
+      expected: 120
+      p5: 86.4
+      p95: 156.0
+      direction: higher
+      unit: Mops/s
+      method: Eratosthenes sieve below 2,000,000 in CPython 3.11
+    mem.copy_mb_s:
+      expected: 11500
+      p5: 8050.0
+      p95: 15525.0
+      direction: higher
+      unit: MiB/s
+      method: libc memmove of a 256 MiB buffer, source bytes; one thread
+    mem.copy_multi_mb_s:
+      expected: 115000
+      p5: 74750.0
+      p95: 155250.0
+      direction: higher
+      unit: MiB/s
+      method: 16 threads, 16 MiB buffer each, aggregate memmove
+      workers: 16
+      per_worker: true
+    mem.latency_ns:
+      expected: 155
+      p5: 136.4
+      p95: 232.5
+      direction: lower
+      unit: ns
+      method: dependent-load pointer chase over 256 MiB, native C
+    mem.stream_triad_mb_s:
+      expected: 11000
+      p5: 7700.0
+      p95: 14850.0
+      direction: higher
+      unit: MiB/s
+      method: single-thread STREAM triad over 256 MiB arrays, 3x traffic counted
+- id: aws-graviton3-64-1s-ddr5-4800
+  kind: cpu
+  name: AWS Graviton3 (64 vCPU)
+  vendor: arm
+  models:
+  - Neoverse-V1
+  - Graviton3
+  microarchitecture: Arm Neoverse V1 (Graviton3 class)
+  microarchitecture_family: arm-neoverse-v1
+  sockets: 1
+  cores_per_socket: 64
+  cores_total: 64
+  memory_type: DDR5
+  memory_speed_mts: 4800
+  confidence: 0.75
+  provenance: Curated editorial range from public vendor specifications and published benchmark classes; provisional until
+    locally calibrated. See docs/BASELINES.md.
+  match:
+    environment: bare-metal
+  metrics:
+    cpu.single.sha256_mb_s:
+      expected: 1500
+      p5: 1050.0
+      p95: 1950.0
+      direction: higher
+      unit: MiB/s
+      method: SHA-256 over 16 MiB via CPython/OpenSSL, one pinned thread
+    cpu.multi.sha256_mb_s:
+      expected: 19000
+      p5: 12350.0
+      p95: 24700.0
+      direction: higher
+      unit: MiB/s
+      method: 16 worker processes pinning allowed CPUs, aggregate SHA-256
+      workers: 16
+      per_worker: true
+    cpu.single.zlib_mb_s:
+      expected: 270
+      p5: 202.5
+      p95: 351.0
+      direction: higher
+      unit: MiB/s
+      method: zlib level 6 over 8 MiB compressible JSON-like corpus
+    cpu.single.prime_sieve_mops_s:
+      expected: 140
+      p5: 100.8
+      p95: 182.0
+      direction: higher
+      unit: Mops/s
+      method: Eratosthenes sieve below 2,000,000 in CPython 3.11
+    mem.copy_mb_s:
+      expected: 14000
+      p5: 9800.0
+      p95: 18900.0
+      direction: higher
+      unit: MiB/s
+      method: libc memmove of a 256 MiB buffer, source bytes; one thread
+    mem.copy_multi_mb_s:
+      expected: 130000
+      p5: 84500.0
+      p95: 175500.0
+      direction: higher
+      unit: MiB/s
+      method: 16 threads, 16 MiB buffer each, aggregate memmove
+      workers: 16
+      per_worker: true
+    mem.latency_ns:
+      expected: 170
+      p5: 149.6
+      p95: 255.0
+      direction: lower
+      unit: ns
+      method: dependent-load pointer chase over 256 MiB, native C
+    mem.stream_triad_mb_s:
+      expected: 12000
+      p5: 8400.0
+      p95: 16200.0
+      direction: higher
+      unit: MiB/s
+      method: single-thread STREAM triad over 256 MiB arrays, 3x traffic counted
+- id: aws-graviton4-96-1s-ddr5-5600
+  kind: cpu
+  name: AWS Graviton4 (96 vCPU)
+  vendor: arm
+  models:
+  - Neoverse-V2
+  - Graviton4
+  microarchitecture: Arm Neoverse V2 (Graviton4 class)
+  microarchitecture_family: arm-neoverse-v2
+  sockets: 1
+  cores_per_socket: 96
+  cores_total: 96
+  memory_type: DDR5
+  memory_speed_mts: 5600
+  confidence: 0.74
+  provenance: Curated editorial range from public vendor specifications and published benchmark classes; provisional until
+    locally calibrated. See docs/BASELINES.md.
+  match:
+    environment: bare-metal
+  metrics:
+    cpu.single.sha256_mb_s:
+      expected: 1800
+      p5: 1260.0
+      p95: 2340.0
+      direction: higher
+      unit: MiB/s
+      method: SHA-256 over 16 MiB via CPython/OpenSSL, one pinned thread
+    cpu.multi.sha256_mb_s:
+      expected: 25000
+      p5: 16250.0
+      p95: 32500.0
+      direction: higher
+      unit: MiB/s
+      method: 16 worker processes pinning allowed CPUs, aggregate SHA-256
+      workers: 16
+      per_worker: true
+    cpu.single.zlib_mb_s:
+      expected: 310
+      p5: 232.5
+      p95: 403.0
+      direction: higher
+      unit: MiB/s
+      method: zlib level 6 over 8 MiB compressible JSON-like corpus
+    cpu.single.prime_sieve_mops_s:
+      expected: 165
+      p5: 118.8
+      p95: 214.5
+      direction: higher
+      unit: Mops/s
+      method: Eratosthenes sieve below 2,000,000 in CPython 3.11
+    mem.copy_mb_s:
+      expected: 16000
+      p5: 11200.0
+      p95: 21600.0
+      direction: higher
+      unit: MiB/s
+      method: libc memmove of a 256 MiB buffer, source bytes; one thread
+    mem.copy_multi_mb_s:
+      expected: 180000
+      p5: 117000.0
+      p95: 243000.0
+      direction: higher
+      unit: MiB/s
+      method: 16 threads, 16 MiB buffer each, aggregate memmove
+      workers: 16
+      per_worker: true
+    mem.latency_ns:
+      expected: 150
+      p5: 132.0
+      p95: 225.0
+      direction: lower
+      unit: ns
+      method: dependent-load pointer chase over 256 MiB, native C
+    mem.stream_triad_mb_s:
+      expected: 15000
+      p5: 10500.0
+      p95: 20250.0
+      direction: higher
+      unit: MiB/s
+      method: single-thread STREAM triad over 256 MiB arrays, 3x traffic counted
+- id: storage-nvme-gen3
+  kind: storage
+  name: Enterprise NVMe PCIe Gen3 x4 (TLC)
+  confidence: 0.78
+  provenance: Curated fio reference bands for the class; drive model, firmware, overprovisioning and cache affect results.
+    See docs/BASELINES.md.
+  match:
+    device_class: nvme-gen3
+  metrics:
+    disk.read.seq_1m_q1.mb_s:
+      expected: 2800
+      p5: 1960.0
+      p95: 3780.0
+      direction: higher
+      unit: MB/s
+      method: fio read, 1 MiB, iodepth 1, direct=1
+    disk.read.seq_1m_q32.mb_s:
+      expected: 3300
+      p5: 2475.0
+      p95: 4290.0
+      direction: higher
+      unit: MB/s
+      method: fio read, 1 MiB, iodepth 32, direct=1
+    disk.read.rand_4k_q1.iops:
+      expected: 10000
+      p5: 6500.0
+      p95: 13000.0
+      direction: higher
+      unit: IOPS
+      method: fio randread, 4 KiB, iodepth 1, direct=1
+    disk.read.rand_4k_q1.p50_us:
+      expected: 80
+      p5: 70.4
+      p95: 128.0
+      direction: lower
+      unit: us
+      method: fio randread 4 KiB QD1 latency p50
+    disk.read.rand_4k_q1.p99_us:
+      expected: 1100
+      p5: 935.0
+      p95: 1870.0
+      direction: lower
+      unit: us
+      method: fio randread 4 KiB QD1 latency p99
+    disk.read.rand_4k_q32.iops:
+      expected: 350000
+      p5: 227500.0
+      p95: 455000.0
+      direction: higher
+      unit: IOPS
+      method: fio randread, 4 KiB, iodepth 32, direct=1
+    disk.read.rand_4k_q32.p50_us:
+      expected: 80
+      p5: 68.0
+      p95: 128.0
+      direction: lower
+      unit: us
+      method: fio randread 4 KiB QD32 latency p50
+    disk.read.rand_4k_q32.p99_us:
+      expected: 600
+      p5: 510.0
+      p95: 1020.0
+      direction: lower
+      unit: us
+      method: fio randread 4 KiB QD32 latency p99
+    disk.write.seq_1m_q1.mb_s:
+      expected: 1800
+      p5: 1170.0
+      p95: 2520.0
+      direction: higher
+      unit: MB/s
+      method: fio write, 1 MiB, iodepth 1, direct=1
+    disk.write.rand_4k_q1.iops:
+      expected: 9000
+      p5: 5850.0
+      p95: 12150.0
+      direction: higher
+      unit: IOPS
+      method: fio randwrite, 4 KiB, iodepth 1, direct=1
+    disk.write.rand_4k_q1.p50_us:
+      expected: 95
+      p5: 83.6
+      p95: 161.5
+      direction: lower
+      unit: us
+      method: fio randwrite 4 KiB QD1 latency p50
+    disk.write.rand_4k_q32.iops:
+      expected: 200000
+      p5: 120000.0
+      p95: 270000.0
+      direction: higher
+      unit: IOPS
+      method: fio randwrite, 4 KiB, iodepth 32, direct=1
+    disk.write.rand_4k_q32.p99_us:
+      expected: 900
+      p5: 738.0
+      p95: 1620.0
+      direction: lower
+      unit: us
+      method: fio randwrite 4 KiB QD32 latency p99
+- id: storage-nvme-gen4
+  kind: storage
+  name: Enterprise NVMe PCIe Gen4 x4 (TLC)
+  confidence: 0.78
+  provenance: Curated fio reference bands for the class; drive model, firmware, overprovisioning and cache affect results.
+    See docs/BASELINES.md.
+  match:
+    device_class: nvme-gen4
+  metrics:
+    disk.read.seq_1m_q1.mb_s:
+      expected: 5000
+      p5: 3500.0
+      p95: 6750.0
+      direction: higher
+      unit: MB/s
+      method: fio read, 1 MiB, iodepth 1, direct=1
+    disk.read.seq_1m_q32.mb_s:
+      expected: 6400
+      p5: 4800.0
+      p95: 8320.0
+      direction: higher
+      unit: MB/s
+      method: fio read, 1 MiB, iodepth 32, direct=1
+    disk.read.rand_4k_q1.iops:
+      expected: 14000
+      p5: 9100.0
+      p95: 18200.0
+      direction: higher
+      unit: IOPS
+      method: fio randread, 4 KiB, iodepth 1, direct=1
+    disk.read.rand_4k_q1.p50_us:
+      expected: 60
+      p5: 52.8
+      p95: 96.0
+      direction: lower
+      unit: us
+      method: fio randread 4 KiB QD1 latency p50
+    disk.read.rand_4k_q1.p99_us:
+      expected: 800
+      p5: 680.0
+      p95: 1360.0
+      direction: lower
+      unit: us
+      method: fio randread 4 KiB QD1 latency p99
+    disk.read.rand_4k_q32.iops:
+      expected: 750000
+      p5: 487500.0
+      p95: 975000.0
+      direction: higher
+      unit: IOPS
+      method: fio randread, 4 KiB, iodepth 32, direct=1
+    disk.read.rand_4k_q32.p50_us:
+      expected: 55
+      p5: 46.75
+      p95: 88.0
+      direction: lower
+      unit: us
+      method: fio randread 4 KiB QD32 latency p50
+    disk.read.rand_4k_q32.p99_us:
+      expected: 500
+      p5: 425.0
+      p95: 850.0
+      direction: lower
+      unit: us
+      method: fio randread 4 KiB QD32 latency p99
+    disk.write.seq_1m_q1.mb_s:
+      expected: 3500
+      p5: 2275.0
+      p95: 4900.0
+      direction: higher
+      unit: MB/s
+      method: fio write, 1 MiB, iodepth 1, direct=1
+    disk.write.rand_4k_q1.iops:
+      expected: 12000
+      p5: 7800.0
+      p95: 16200.0
+      direction: higher
+      unit: IOPS
+      method: fio randwrite, 4 KiB, iodepth 1, direct=1
+    disk.write.rand_4k_q1.p50_us:
+      expected: 70
+      p5: 61.6
+      p95: 119.0
+      direction: lower
+      unit: us
+      method: fio randwrite 4 KiB QD1 latency p50
+    disk.write.rand_4k_q32.iops:
+      expected: 300000
+      p5: 180000.0
+      p95: 405000.0
+      direction: higher
+      unit: IOPS
+      method: fio randwrite, 4 KiB, iodepth 32, direct=1
+    disk.write.rand_4k_q32.p99_us:
+      expected: 900
+      p5: 738.0
+      p95: 1620.0
+      direction: lower
+      unit: us
+      method: fio randwrite 4 KiB QD32 latency p99
+- id: storage-nvme-gen5
+  kind: storage
+  name: Enterprise NVMe PCIe Gen5 x4
+  confidence: 0.72
+  provenance: Curated fio reference bands for the class; drive model, firmware, overprovisioning and cache affect results.
+    See docs/BASELINES.md.
+  match:
+    device_class: nvme-gen5
+  metrics:
+    disk.read.seq_1m_q1.mb_s:
+      expected: 8000
+      p5: 5600.0
+      p95: 10800.0
+      direction: higher
+      unit: MB/s
+      method: fio read, 1 MiB, iodepth 1, direct=1
+    disk.read.seq_1m_q32.mb_s:
+      expected: 12000
+      p5: 9000.0
+      p95: 15600.0
+      direction: higher
+      unit: MB/s
+      method: fio read, 1 MiB, iodepth 32, direct=1
+    disk.read.rand_4k_q1.iops:
+      expected: 18000
+      p5: 11700.0
+      p95: 23400.0
+      direction: higher
+      unit: IOPS
+      method: fio randread, 4 KiB, iodepth 1, direct=1
+    disk.read.rand_4k_q1.p50_us:
+      expected: 45
+      p5: 39.6
+      p95: 72.0
+      direction: lower
+      unit: us
+      method: fio randread 4 KiB QD1 latency p50
+    disk.read.rand_4k_q1.p99_us:
+      expected: 500
+      p5: 425.0
+      p95: 850.0
+      direction: lower
+      unit: us
+      method: fio randread 4 KiB QD1 latency p99
+    disk.read.rand_4k_q32.iops:
+      expected: 1300000
+      p5: 845000.0
+      p95: 1690000.0
+      direction: higher
+      unit: IOPS
+      method: fio randread, 4 KiB, iodepth 32, direct=1
+    disk.read.rand_4k_q32.p50_us:
+      expected: 35
+      p5: 29.75
+      p95: 56.0
+      direction: lower
+      unit: us
+      method: fio randread 4 KiB QD32 latency p50
+    disk.read.rand_4k_q32.p99_us:
+      expected: 300
+      p5: 255.0
+      p95: 510.0
+      direction: lower
+      unit: us
+      method: fio randread 4 KiB QD32 latency p99
+    disk.write.seq_1m_q1.mb_s:
+      expected: 6000
+      p5: 3900.0
+      p95: 8400.0
+      direction: higher
+      unit: MB/s
+      method: fio write, 1 MiB, iodepth 1, direct=1
+    disk.write.rand_4k_q1.iops:
+      expected: 15000
+      p5: 9750.0
+      p95: 20250.0
+      direction: higher
+      unit: IOPS
+      method: fio randwrite, 4 KiB, iodepth 1, direct=1
+    disk.write.rand_4k_q1.p50_us:
+      expected: 55
+      p5: 48.4
+      p95: 93.5
+      direction: lower
+      unit: us
+      method: fio randwrite 4 KiB QD1 latency p50
+    disk.write.rand_4k_q32.iops:
+      expected: 500000
+      p5: 300000.0
+      p95: 675000.0
+      direction: higher
+      unit: IOPS
+      method: fio randwrite, 4 KiB, iodepth 32, direct=1
+    disk.write.rand_4k_q32.p99_us:
+      expected: 600
+      p5: 492.0
+      p95: 1080.0
+      direction: lower
+      unit: us
+      method: fio randwrite 4 KiB QD32 latency p99
+- id: storage-nvme-generic
+  kind: storage
+  name: NVMe SSD (generation unknown)
+  confidence: 0.65
+  provenance: Curated fio reference bands for the class; drive model, firmware, overprovisioning and cache affect results.
+    See docs/BASELINES.md.
+  match:
+    device_class: nvme-generic
+  metrics:
+    disk.read.seq_1m_q1.mb_s:
+      expected: 3000
+      p5: 2100.0
+      p95: 4050.0
+      direction: higher
+      unit: MB/s
+      method: fio read, 1 MiB, iodepth 1, direct=1
+    disk.read.seq_1m_q32.mb_s:
+      expected: 3800
+      p5: 2850.0
+      p95: 4940.0
+      direction: higher
+      unit: MB/s
+      method: fio read, 1 MiB, iodepth 32, direct=1
+    disk.read.rand_4k_q1.iops:
+      expected: 11000
+      p5: 7150.0
+      p95: 14300.0
+      direction: higher
+      unit: IOPS
+      method: fio randread, 4 KiB, iodepth 1, direct=1
+    disk.read.rand_4k_q1.p50_us:
+      expected: 75
+      p5: 66.0
+      p95: 120.0
+      direction: lower
+      unit: us
+      method: fio randread 4 KiB QD1 latency p50
+    disk.read.rand_4k_q1.p99_us:
+      expected: 900
+      p5: 765.0
+      p95: 1530.0
+      direction: lower
+      unit: us
+      method: fio randread 4 KiB QD1 latency p99
+    disk.read.rand_4k_q32.iops:
+      expected: 450000
+      p5: 292500.0
+      p95: 585000.0
+      direction: higher
+      unit: IOPS
+      method: fio randread, 4 KiB, iodepth 32, direct=1
+    disk.read.rand_4k_q32.p50_us:
+      expected: 70
+      p5: 59.5
+      p95: 112.0
+      direction: lower
+      unit: us
+      method: fio randread 4 KiB QD32 latency p50
+    disk.read.rand_4k_q32.p99_us:
+      expected: 700
+      p5: 595.0
+      p95: 1190.0
+      direction: lower
+      unit: us
+      method: fio randread 4 KiB QD32 latency p99
+    disk.write.seq_1m_q1.mb_s:
+      expected: 2200
+      p5: 1430.0
+      p95: 3080.0
+      direction: higher
+      unit: MB/s
+      method: fio write, 1 MiB, iodepth 1, direct=1
+    disk.write.rand_4k_q1.iops:
+      expected: 10000
+      p5: 6500.0
+      p95: 13500.0
+      direction: higher
+      unit: IOPS
+      method: fio randwrite, 4 KiB, iodepth 1, direct=1
+    disk.write.rand_4k_q1.p50_us:
+      expected: 85
+      p5: 74.8
+      p95: 144.5
+      direction: lower
+      unit: us
+      method: fio randwrite 4 KiB QD1 latency p50
+    disk.write.rand_4k_q32.iops:
+      expected: 250000
+      p5: 150000.0
+      p95: 337500.0
+      direction: higher
+      unit: IOPS
+      method: fio randwrite, 4 KiB, iodepth 32, direct=1
+    disk.write.rand_4k_q32.p99_us:
+      expected: 900
+      p5: 738.0
+      p95: 1620.0
+      direction: lower
+      unit: us
+      method: fio randwrite 4 KiB QD32 latency p99
+- id: storage-sata-ssd
+  kind: storage
+  name: SATA/SAS SSD
+  confidence: 0.72
+  provenance: Curated fio reference bands for the class; drive model, firmware, overprovisioning and cache affect results.
+    See docs/BASELINES.md.
+  match:
+    device_class: sata-ssd
+  metrics:
+    disk.read.seq_1m_q1.mb_s:
+      expected: 500
+      p5: 350.0
+      p95: 675.0
+      direction: higher
+      unit: MB/s
+      method: fio read, 1 MiB, iodepth 1, direct=1
+    disk.read.seq_1m_q32.mb_s:
+      expected: 540
+      p5: 405.0
+      p95: 702.0
+      direction: higher
+      unit: MB/s
+      method: fio read, 1 MiB, iodepth 32, direct=1
+    disk.read.rand_4k_q1.iops:
+      expected: 8000
+      p5: 5200.0
+      p95: 10400.0
+      direction: higher
+      unit: IOPS
+      method: fio randread, 4 KiB, iodepth 1, direct=1
+    disk.read.rand_4k_q1.p50_us:
+      expected: 120
+      p5: 105.6
+      p95: 192.0
+      direction: lower
+      unit: us
+      method: fio randread 4 KiB QD1 latency p50
+    disk.read.rand_4k_q1.p99_us:
+      expected: 1500
+      p5: 1275.0
+      p95: 2550.0
+      direction: lower
+      unit: us
+      method: fio randread 4 KiB QD1 latency p99
+    disk.read.rand_4k_q32.iops:
+      expected: 70000
+      p5: 45500.0
+      p95: 91000.0
+      direction: higher
+      unit: IOPS
+      method: fio randread, 4 KiB, iodepth 32, direct=1
+    disk.read.rand_4k_q32.p50_us:
+      expected: 400
+      p5: 340.0
+      p95: 640.0
+      direction: lower
+      unit: us
+      method: fio randread 4 KiB QD32 latency p50
+    disk.read.rand_4k_q32.p99_us:
+      expected: 2500
+      p5: 2125.0
+      p95: 4250.0
+      direction: lower
+      unit: us
+      method: fio randread 4 KiB QD32 latency p99
+    disk.write.seq_1m_q1.mb_s:
+      expected: 450
+      p5: 292.5
+      p95: 630.0
+      direction: higher
+      unit: MB/s
+      method: fio write, 1 MiB, iodepth 1, direct=1
+    disk.write.rand_4k_q1.iops:
+      expected: 7000
+      p5: 4550.0
+      p95: 9450.0
+      direction: higher
+      unit: IOPS
+      method: fio randwrite, 4 KiB, iodepth 1, direct=1
+    disk.write.rand_4k_q1.p50_us:
+      expected: 150
+      p5: 132.0
+      p95: 255.0
+      direction: lower
+      unit: us
+      method: fio randwrite 4 KiB QD1 latency p50
+    disk.write.rand_4k_q32.iops:
+      expected: 25000
+      p5: 15000.0
+      p95: 33750.0
+      direction: higher
+      unit: IOPS
+      method: fio randwrite, 4 KiB, iodepth 32, direct=1
+    disk.write.rand_4k_q32.p99_us:
+      expected: 4000
+      p5: 3280.0
+      p95: 7200.0
+      direction: lower
+      unit: us
+      method: fio randwrite 4 KiB QD32 latency p99
+- id: storage-hdd-7200
+  kind: storage
+  name: 7200 RPM HDD
+  confidence: 0.7
+  provenance: Curated fio reference bands for the class; drive model, firmware, overprovisioning and cache affect results.
+    See docs/BASELINES.md.
+  match:
+    device_class: hdd-7200
+  metrics:
+    disk.read.seq_1m_q1.mb_s:
+      expected: 170
+      p5: 119.0
+      p95: 229.5
+      direction: higher
+      unit: MB/s
+      method: fio read, 1 MiB, iodepth 1, direct=1
+    disk.read.seq_1m_q32.mb_s:
+      expected: 190
+      p5: 142.5
+      p95: 247.0
+      direction: higher
+      unit: MB/s
+      method: fio read, 1 MiB, iodepth 32, direct=1
+    disk.read.rand_4k_q1.iops:
+      expected: 120
+      p5: 78.0
+      p95: 156.0
+      direction: higher
+      unit: IOPS
+      method: fio randread, 4 KiB, iodepth 1, direct=1
+    disk.read.rand_4k_q1.p50_us:
+      expected: 9000
+      p5: 7920.0
+      p95: 14400.0
+      direction: lower
+      unit: us
+      method: fio randread 4 KiB QD1 latency p50
+    disk.read.rand_4k_q1.p99_us:
+      expected: 30000
+      p5: 25500.0
+      p95: 51000.0
+      direction: lower
+      unit: us
+      method: fio randread 4 KiB QD1 latency p99
+    disk.read.rand_4k_q32.iops:
+      expected: 350
+      p5: 227.5
+      p95: 455.0
+      direction: higher
+      unit: IOPS
+      method: fio randread, 4 KiB, iodepth 32, direct=1
+    disk.read.rand_4k_q32.p50_us:
+      expected: 7000
+      p5: 5950.0
+      p95: 11200.0
+      direction: lower
+      unit: us
+      method: fio randread 4 KiB QD32 latency p50
+    disk.read.rand_4k_q32.p99_us:
+      expected: 35000
+      p5: 29750.0
+      p95: 59500.0
+      direction: lower
+      unit: us
+      method: fio randread 4 KiB QD32 latency p99
+    disk.write.seq_1m_q1.mb_s:
+      expected: 160
+      p5: 104.0
+      p95: 224.0
+      direction: higher
+      unit: MB/s
+      method: fio write, 1 MiB, iodepth 1, direct=1
+    disk.write.rand_4k_q1.iops:
+      expected: 100
+      p5: 65.0
+      p95: 135.0
+      direction: higher
+      unit: IOPS
+      method: fio randwrite, 4 KiB, iodepth 1, direct=1
+    disk.write.rand_4k_q1.p50_us:
+      expected: 10000
+      p5: 8800.0
+      p95: 17000.0
+      direction: lower
+      unit: us
+      method: fio randwrite 4 KiB QD1 latency p50
+    disk.write.rand_4k_q32.iops:
+      expected: 300
+      p5: 180.0
+      p95: 405.0
+      direction: higher
+      unit: IOPS
+      method: fio randwrite, 4 KiB, iodepth 32, direct=1
+    disk.write.rand_4k_q32.p99_us:
+      expected: 40000
+      p5: 32800.0
+      p95: 72000.0
+      direction: lower
+      unit: us
+      method: fio randwrite 4 KiB QD32 latency p99
+- id: network-100m
+  kind: network
+  name: 100 Mb/s Ethernet
+  confidence: 0.8
+  provenance: 'Curated LAN expectation: 60-95% of line rate depending on frame size, streams and offloads; endpoint path is
+    not controlled. See docs/BASELINES.md.'
+  match:
+    link_class: 100m
+    scope: lan
+  metrics:
+    net.tcp.gbps:
+      expected: 0.094
+      p5: 0.056
+      p95: 0.098
+      direction: higher
+      unit: Gbps
+      method: iperf3 TCP upload, 4 streams, 10-20 s, LAN
+    net.tcp.retransmits:
+      expected: 0
+      p5: 0
+      p95: 500
+      direction: lower
+      unit: count
+      method: iperf3 retransmits over the measured interval; zero-expected special scoring
+    net.tcp.rtt_ms:
+      expected: 0.2
+      p5: 0.12
+      p95: 0.6
+      direction: lower
+      unit: ms
+      method: TCP connect RTT to the explicitly supplied iperf3 endpoint
+    net.udp.gbps:
+      expected: 0.096
+      p5: 0.058
+      p95: 0.1
+      direction: higher
+      unit: Gbps
+      method: iperf3 UDP at ~85% line rate
+    net.udp.loss_pct:
+      expected: 0.05
+      p5: 0
+      p95: 0.4
+      direction: lower
+      unit: '%'
+      method: iperf3 UDP packet loss under saturating load
+    net.udp.jitter_ms:
+      expected: 0.05
+      p5: 0
+      p95: 0.3
+      direction: lower
+      unit: ms
+      method: iperf3 UDP jitter
+- id: network-1g
+  kind: network
+  name: 1 Gb/s Ethernet
+  confidence: 0.8
+  provenance: 'Curated LAN expectation: 60-95% of line rate depending on frame size, streams and offloads; endpoint path is
+    not controlled. See docs/BASELINES.md.'
+  match:
+    link_class: 1g
+    scope: lan
+  metrics:
+    net.tcp.gbps:
+      expected: 0.94
+      p5: 0.564
+      p95: 0.978
+      direction: higher
+      unit: Gbps
+      method: iperf3 TCP upload, 4 streams, 10-20 s, LAN
+    net.tcp.retransmits:
+      expected: 0
+      p5: 0
+      p95: 500
+      direction: lower
+      unit: count
+      method: iperf3 retransmits over the measured interval; zero-expected special scoring
+    net.tcp.rtt_ms:
+      expected: 0.2
+      p5: 0.12
+      p95: 0.6
+      direction: lower
+      unit: ms
+      method: TCP connect RTT to the explicitly supplied iperf3 endpoint
+    net.udp.gbps:
+      expected: 0.959
+      p5: 0.575
+      p95: 0.997
+      direction: higher
+      unit: Gbps
+      method: iperf3 UDP at ~85% line rate
+    net.udp.loss_pct:
+      expected: 0.05
+      p5: 0
+      p95: 0.4
+      direction: lower
+      unit: '%'
+      method: iperf3 UDP packet loss under saturating load
+    net.udp.jitter_ms:
+      expected: 0.05
+      p5: 0
+      p95: 0.3
+      direction: lower
+      unit: ms
+      method: iperf3 UDP jitter
+- id: network-2.5g
+  kind: network
+  name: 2.5 Gb/s Ethernet
+  confidence: 0.8
+  provenance: 'Curated LAN expectation: 60-95% of line rate depending on frame size, streams and offloads; endpoint path is
+    not controlled. See docs/BASELINES.md.'
+  match:
+    link_class: 2.5g
+    scope: lan
+  metrics:
+    net.tcp.gbps:
+      expected: 2.35
+      p5: 1.41
+      p95: 2.444
+      direction: higher
+      unit: Gbps
+      method: iperf3 TCP upload, 4 streams, 10-20 s, LAN
+    net.tcp.retransmits:
+      expected: 0
+      p5: 0
+      p95: 500
+      direction: lower
+      unit: count
+      method: iperf3 retransmits over the measured interval; zero-expected special scoring
+    net.tcp.rtt_ms:
+      expected: 0.18
+      p5: 0.108
+      p95: 0.54
+      direction: lower
+      unit: ms
+      method: TCP connect RTT to the explicitly supplied iperf3 endpoint
+    net.udp.gbps:
+      expected: 2.397
+      p5: 1.438
+      p95: 2.493
+      direction: higher
+      unit: Gbps
+      method: iperf3 UDP at ~85% line rate
+    net.udp.loss_pct:
+      expected: 0.04
+      p5: 0
+      p95: 0.32
+      direction: lower
+      unit: '%'
+      method: iperf3 UDP packet loss under saturating load
+    net.udp.jitter_ms:
+      expected: 0.04
+      p5: 0
+      p95: 0.24
+      direction: lower
+      unit: ms
+      method: iperf3 UDP jitter
+- id: network-10g
+  kind: network
+  name: 10 Gb/s Ethernet
+  confidence: 0.8
+  provenance: 'Curated LAN expectation: 60-95% of line rate depending on frame size, streams and offloads; endpoint path is
+    not controlled. See docs/BASELINES.md.'
+  match:
+    link_class: 10g
+    scope: lan
+  metrics:
+    net.tcp.gbps:
+      expected: 9.3
+      p5: 5.58
+      p95: 9.672
+      direction: higher
+      unit: Gbps
+      method: iperf3 TCP upload, 4 streams, 10-20 s, LAN
+    net.tcp.retransmits:
+      expected: 0
+      p5: 0
+      p95: 500
+      direction: lower
+      unit: count
+      method: iperf3 retransmits over the measured interval; zero-expected special scoring
+    net.tcp.rtt_ms:
+      expected: 0.15
+      p5: 0.09
+      p95: 0.45
+      direction: lower
+      unit: ms
+      method: TCP connect RTT to the explicitly supplied iperf3 endpoint
+    net.udp.gbps:
+      expected: 9.486
+      p5: 5.692
+      p95: 9.865
+      direction: higher
+      unit: Gbps
+      method: iperf3 UDP at ~85% line rate
+    net.udp.loss_pct:
+      expected: 0.02
+      p5: 0
+      p95: 0.16
+      direction: lower
+      unit: '%'
+      method: iperf3 UDP packet loss under saturating load
+    net.udp.jitter_ms:
+      expected: 0.03
+      p5: 0
+      p95: 0.18
+      direction: lower
+      unit: ms
+      method: iperf3 UDP jitter
+- id: network-25g
+  kind: network
+  name: 25 Gb/s Ethernet
+  confidence: 0.8
+  provenance: 'Curated LAN expectation: 60-95% of line rate depending on frame size, streams and offloads; endpoint path is
+    not controlled. See docs/BASELINES.md.'
+  match:
+    link_class: 25g
+    scope: lan
+  metrics:
+    net.tcp.gbps:
+      expected: 23.2
+      p5: 13.92
+      p95: 24.128
+      direction: higher
+      unit: Gbps
+      method: iperf3 TCP upload, 4 streams, 10-20 s, LAN
+    net.tcp.retransmits:
+      expected: 0
+      p5: 0
+      p95: 500
+      direction: lower
+      unit: count
+      method: iperf3 retransmits over the measured interval; zero-expected special scoring
+    net.tcp.rtt_ms:
+      expected: 0.12
+      p5: 0.072
+      p95: 0.36
+      direction: lower
+      unit: ms
+      method: TCP connect RTT to the explicitly supplied iperf3 endpoint
+    net.udp.gbps:
+      expected: 23.664
+      p5: 14.198
+      p95: 24.611
+      direction: higher
+      unit: Gbps
+      method: iperf3 UDP at ~85% line rate
+    net.udp.loss_pct:
+      expected: 0.02
+      p5: 0
+      p95: 0.16
+      direction: lower
+      unit: '%'
+      method: iperf3 UDP packet loss under saturating load
+    net.udp.jitter_ms:
+      expected: 0.025
+      p5: 0
+      p95: 0.15
+      direction: lower
+      unit: ms
+      method: iperf3 UDP jitter
+- id: network-40g
+  kind: network
+  name: 40 Gb/s Ethernet
+  confidence: 0.8
+  provenance: 'Curated LAN expectation: 60-95% of line rate depending on frame size, streams and offloads; endpoint path is
+    not controlled. See docs/BASELINES.md.'
+  match:
+    link_class: 40g
+    scope: lan
+  metrics:
+    net.tcp.gbps:
+      expected: 37.0
+      p5: 22.2
+      p95: 38.48
+      direction: higher
+      unit: Gbps
+      method: iperf3 TCP upload, 4 streams, 10-20 s, LAN
+    net.tcp.retransmits:
+      expected: 0
+      p5: 0
+      p95: 500
+      direction: lower
+      unit: count
+      method: iperf3 retransmits over the measured interval; zero-expected special scoring
+    net.tcp.rtt_ms:
+      expected: 0.1
+      p5: 0.06
+      p95: 0.3
+      direction: lower
+      unit: ms
+      method: TCP connect RTT to the explicitly supplied iperf3 endpoint
+    net.udp.gbps:
+      expected: 37.74
+      p5: 22.644
+      p95: 39.25
+      direction: higher
+      unit: Gbps
+      method: iperf3 UDP at ~85% line rate
+    net.udp.loss_pct:
+      expected: 0.02
+      p5: 0
+      p95: 0.16
+      direction: lower
+      unit: '%'
+      method: iperf3 UDP packet loss under saturating load
+    net.udp.jitter_ms:
+      expected: 0.02
+      p5: 0
+      p95: 0.12
+      direction: lower
+      unit: ms
+      method: iperf3 UDP jitter
+- id: network-100g
+  kind: network
+  name: 100 Gb/s Ethernet
+  confidence: 0.8
+  provenance: 'Curated LAN expectation: 60-95% of line rate depending on frame size, streams and offloads; endpoint path is
+    not controlled. See docs/BASELINES.md.'
+  match:
+    link_class: 100g
+    scope: lan
+  metrics:
+    net.tcp.gbps:
+      expected: 92.0
+      p5: 55.2
+      p95: 95.68
+      direction: higher
+      unit: Gbps
+      method: iperf3 TCP upload, 4 streams, 10-20 s, LAN
+    net.tcp.retransmits:
+      expected: 0
+      p5: 0
+      p95: 500
+      direction: lower
+      unit: count
+      method: iperf3 retransmits over the measured interval; zero-expected special scoring
+    net.tcp.rtt_ms:
+      expected: 0.08
+      p5: 0.048
+      p95: 0.24
+      direction: lower
+      unit: ms
+      method: TCP connect RTT to the explicitly supplied iperf3 endpoint
+    net.udp.gbps:
+      expected: 93.84
+      p5: 56.304
+      p95: 97.594
+      direction: higher
+      unit: Gbps
+      method: iperf3 UDP at ~85% line rate
+    net.udp.loss_pct:
+      expected: 0.01
+      p5: 0
+      p95: 0.08
+      direction: lower
+      unit: '%'
+      method: iperf3 UDP packet loss under saturating load
+    net.udp.jitter_ms:
+      expected: 0.015
+      p5: 0
+      p95: 0.09
+      direction: lower
+      unit: ms
+      method: iperf3 UDP jitter

@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / py${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check src tests
+      - name: Format check
+        run: ruff format --check src tests
+      - name: Type check
+        run: mypy src/svbench
+      - name: Tests
+        run: pytest -q
+
+  linux-smoke:
+    name: Linux tool smoke
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install svbench and tools
+        run: |
+          python -m pip install -e ".[dev]"
+          sudo apt-get update
+          sudo apt-get install -y fio iperf3 smartmontools dmidecode lm-sensors ethtool pciutils util-linux sysbench build-essential
+      - name: Inventory
+        run: svbench discover --json --quiet --out /tmp/inventory.json
+      - name: Validate packaged baselines
+        run: svbench baseline validate
+      - name: Dry-run plan
+        run: svbench run --profile quick --only cpu,memory,storage,network --dry-run --no-color
+      - name: Actual Linux benchmark smoke
+        run: |
+          set +e
+          svbench run --only cpu --profile quick --runs 1 --duration 0.3 \
+            --output json --out-dir smoke/cpu --force --no-tune --quiet
+          svbench run --only memory --profile quick --runs 1 --duration 0.3 \
+            --output json --out-dir smoke/memory --force --no-tune --quiet
+          svbench run --only system --profile quick --runs 1 --duration 0.3 \
+            --output json --out-dir smoke/system --force --no-tune --quiet
+          mkdir -p /tmp/svbench-smoke
+          svbench run --only storage --profile quick --runs 1 --duration 0.3 \
+            --allow-write --disk-dir /tmp/svbench-smoke \
+            --output json --out-dir smoke/storage --force --no-tune --quiet
+          set -e
+          python - <<'PY'
+          import glob, json, sys
+          required = {
+              "cpu": "cpu.builtin",
+              "memory": "memory.builtin",
+              "system": "system.builtin",
+              "storage": "storage.fio",
+          }
+          for category, benchmark in required.items():
+              files = glob.glob(f"smoke/{category}/*.json")
+              if not files:
+                  raise SystemExit(f"no JSON for {category}")
+              data = json.load(open(files[0], encoding="utf-8"))
+              match = [b for b in data["benchmarks"] if b["benchmark_id"] == benchmark]
+              if not match or match[0]["status"] not in {"ok", "partial"}:
+                  raise SystemExit(f"{category} smoke failed: {match}")
+              print(category, match[0]["status"], len(match[0]["metrics"]), "metrics")
+          PY
+      - name: Upload smoke artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-json
+          path: smoke/**/*.json
+          if-no-files-found: ignore

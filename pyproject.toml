@@ -1,0 +1,97 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "svbench"
+version = "0.1.0"
+description = "Deep, reproducible Linux server benchmarking with defensible baseline scoring"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "svbench contributors" }]
+keywords = ["benchmark", "linux", "server", "performance", "hardware", "fio", "sysbench"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: System Administrators",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: System :: Benchmark",
+  "Typing :: Typed",
+]
+dependencies = [
+  "PyYAML>=6.0.2,<7",
+]
+
+[project.optional-dependencies]
+ui = ["rich>=13.9,<15"]
+dev = [
+  "pytest>=8.3,<9",
+  "pytest-cov>=6.0,<7",
+  "ruff>=0.8.6,<0.9",
+  "mypy>=1.14,<2",
+  "types-PyYAML>=6.0.12.20241230",
+]
+
+[project.scripts]
+svbench = "svbench.cli:main"
+
+[project.entry-points."svbench.benchmarks"]
+# Third-party benchmarks can register here. See examples/plugin_benchmark.py.
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+svbench = [
+  "py.typed",
+  "baselines/data/*.yaml",
+  "reporting/assets/*.js",
+  "reporting/assets/*.css",
+  "reporting/assets/*.md",
+  "native/*.c",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "C4", "PIE"]
+ignore = ["E501", "B008", "SIM108", "SIM105", "RUF001"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "B011"]
+"src/svbench/native/*" = ["ALL"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unreachable = true
+ignore_missing_imports = false
+files = ["src/svbench"]
+
+[[tool.mypy.overrides]]
+module = ["yaml.*", "rich.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-ra --strict-markers"
+testpaths = ["tests"]
+pythonpath = ["tests"]
+markers = [
+  "integration: end-to-end tests using mocked hardware",
+  "slow: tests that execute real local microbenchmarks",
+]
+filterwarnings = ["error"]
